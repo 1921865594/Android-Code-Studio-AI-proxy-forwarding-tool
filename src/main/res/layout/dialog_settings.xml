@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="运行日志"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="8dp"
+        android:background="@android:drawable/editbox_background"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/dialogLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="等待日志..."
+            android:textIsSelectable="true"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+    </ScrollView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="权限状态"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dialogRootStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Root：未检测" />
+
+    <TextView
+        android:id="@+id/dialogFileAccessStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="所有文件访问权限：未检测" />
+
+    <TextView
+        android:id="@+id/dialogBackgroundStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="电池优化白名单：未检测" />
+
+    <TextView
+        android:id="@+id/dialogLockScreenStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="悬浮窗权限：未检测" />
+
+    <TextView
+        android:id="@+id/dialogNotificationStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="通知权限：未检测" />
+
+</LinearLayout>
