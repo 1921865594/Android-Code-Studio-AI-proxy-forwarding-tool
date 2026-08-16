@@ -1,5 +1,7 @@
 # AI代理转发（aizhuanfa）
 
+【Android Code Studio IDE使用本地AI代理接口进行一键软件开发-哔哩哔哩】 https://b23.tv/Qij6sNd
+
 ## 项目概述
 
 AI代理转发是一款 Android 应用，将手机上的远程 AI API（如 DeepSeek、OpenAI、Anthropic、Gemini、Ollama 等）包装成本地可发现的 AI 模型服务。应用在本地启动一个 HTTP 代理服务器，Android Studio 等客户端可以通过 http://127.0.0.1:11434 访问本地模型，代理会自动将请求转发到配置的上游 API 并注入 API Key。
