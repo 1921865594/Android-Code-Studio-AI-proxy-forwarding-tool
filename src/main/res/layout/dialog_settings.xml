@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     android:layout_height="wrap_content"
+     android:layout_width="match_parent"
+     android:padding="8dp"
+     android:orientation="vertical">
+
+    <TextView
+         android:layout_height="wrap_content"
+         android:layout_width="wrap_content"
+         android:textSize="15sp"
+         android:text="配置列表(长按删除)"
+         android:textStyle="bold" />
+
+    <ScrollView
+         android:layout_height="190dp"
+         android:layout_width="match_parent"
+         android:background="@android:drawable/editbox_background"
+         android:fadeScrollbars="true"
+         android:padding="3dp"
+         android:layout_marginTop="5dp">
+
+        <LinearLayout
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:orientation="vertical"
+             android:id="@+id/savedConfigContainer">
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <TextView
+         android:layout_height="wrap_content"
+         android:layout_width="wrap_content"
+         android:textSize="15sp"
+         android:layout_marginTop="8dp"
+         android:text="运行日志(长按复制)"
+         android:textStyle="bold" />
+
+    <ScrollView
+         android:layout_height="220dp"
+         android:layout_width="match_parent"
+         android:background="@android:drawable/editbox_background"
+         android:fadeScrollbars="true"
+         android:padding="6dp"
+         android:layout_marginTop="5dp">
+
+        <TextView
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:textSize="11sp"
+             android:typeface="monospace"
+             android:textIsSelectable="true"
+             android:id="@+id/dialogLog"
+             android:text="等待日志..." />
+
+    </ScrollView>
+
+    <TextView
+         android:layout_height="wrap_content"
+         android:layout_width="wrap_content"
+         android:textSize="15sp"
+         android:layout_marginTop="5dp"
+         android:text="权限状态"
+         android:textStyle="bold" />
+
+    <com.google.android.material.card.MaterialCardView
+         xmlns:app="http://schemas.android.com/apk/res-auto"
+         android:layout_height="wrap_content"
+         android:layout_width="match_parent"
+         app:cardElevation="0dp"
+         app:strokeWidth="1dp"
+         android:layout_marginTop="4dp">
+
+        <LinearLayout
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:padding="4dp"
+             android:orientation="vertical">
+
+            <TextView
+                 android:layout_height="wrap_content"
+                 android:layout_width="match_parent"
+                 android:textSize="11sp"
+                 android:id="@+id/dialogRootStatus"
+                 android:text="Root(可选)：未检测" />
+
+            <TextView
+                 android:layout_height="wrap_content"
+                 android:layout_width="match_parent"
+                 android:textSize="11sp"
+                 android:id="@+id/dialogFileAccessStatus"
+                 android:text="所有文件访问权限：未检测" />
+
+            <TextView
+                 android:layout_height="wrap_content"
+                 android:layout_width="match_parent"
+                 android:textSize="11sp"
+                 android:id="@+id/dialogBackgroundStatus"
+                 android:text="电池优化白名单：未检测" />
+
+            <TextView
+                 android:layout_height="wrap_content"
+                 android:layout_width="match_parent"
+                 android:textSize="11sp"
+                 android:id="@+id/dialogLockScreenStatus"
+                 android:text="悬浮窗权限：未检测" />
+
+            <TextView
+                 android:layout_height="wrap_content"
+                 android:layout_width="match_parent"
+                 android:textSize="11sp"
+                 android:id="@+id/dialogNotificationStatus"
+                 android:text="通知权限：未检测" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

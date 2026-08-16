@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:app="http://schemas.android.com/apk/res-auto"
+     android:layout_height="match_parent"
+     android:layout_width="match_parent">
+
+    <LinearLayout
+         android:layout_height="wrap_content"
+         android:layout_width="match_parent"
+         android:padding="12dp"
+         android:orientation="vertical">
+
+        <TextView
+             android:layout_height="wrap_content"
+             android:layout_width="wrap_content"
+             android:textSize="22sp"
+             android:layout_gravity="center_horizontal"
+             android:text="AI 代理转发"
+             android:textStyle="bold" />
+
+        <LinearLayout
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:gravity="center_vertical"
+             android:orientation="horizontal"
+             android:layout_marginTop="10dp">
+
+            <TextView
+                 android:layout_height="wrap_content"
+                 android:layout_width="0dp"
+                 android:textSize="18sp"
+                 android:layout_weight="1"
+                 android:text="转发配置"
+                 android:textStyle="bold" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="170dp"
+                 app:endIconMode="dropdown_menu"
+                 android:hint="服务商类型"
+                 android:layout_marginStart="8dp"
+                 android:id="@+id/providerTypeLayout">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:paddingEnd="8dp"
+                     android:ellipsize="end"
+                     android:singleLine="true"
+                     android:paddingStart="8dp"
+                     android:maxLines="1"
+                     android:inputType="none"
+                     android:id="@+id/spinnerProviderType" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <ImageButton
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:contentDescription="设置"
+                 android:src="@android:drawable/ic_menu_preferences"
+                 android:background="?attr/selectableItemBackgroundBorderless"
+                 android:id="@+id/btnSettings" />
+
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:hint="上游 API 基地址"
+             android:layout_marginTop="8dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                 android:layout_height="wrap_content"
+                 android:layout_width="match_parent"
+                 android:id="@+id/etTargetApi"
+                 android:text="http://127.0.0.1:8765/v1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:gravity="center_vertical"
+             android:orientation="horizontal"
+             android:layout_marginTop="4dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="0dp"
+                 android:hint="上游模型"
+                 android:layout_weight="1">
+
+                <com.google.android.material.textfield.TextInputEditText
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:id="@+id/etModelName"
+                     android:text="" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:layout_marginStart="8dp"
+                 android:id="@+id/btnLoadModels"
+                 android:text="加载模型" />
+
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:hint="上游 API Key">
+
+            <com.google.android.material.textfield.TextInputEditText
+                 android:layout_height="wrap_content"
+                 android:layout_width="match_parent"
+                 android:inputType="textPassword"
+                 android:id="@+id/etApiKey"
+                 android:text="sk-deekseep-WZIRQks0Xz8ol54FXUj_DsXLfDvDTcyJ0iXtWskdEjA" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:gravity="center_vertical"
+             android:orientation="horizontal"
+             android:layout_marginTop="4dp">
+
+            <com.google.android.material.textfield.TextInputLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="0dp"
+                 android:layout_weight="1"
+                 android:hint="实际转发模型">
+
+                <com.google.android.material.textfield.TextInputEditText
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:id="@+id/etRealModel"
+                     android:text="" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button
+                 android:layout_height="wrap_content"
+                 android:layout_width="wrap_content"
+                 android:layout_marginStart="8dp"
+                 android:minWidth="0dp"
+                 android:text="保存配置"
+                 android:id="@+id/btnSaveConfig" />
+
+        </LinearLayout>
+
+        <LinearLayout
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:gravity="center_vertical"
+             android:orientation="horizontal"
+             android:layout_marginTop="8dp">
+
+            <TextView
+                 android:layout_height="wrap_content"
+                 android:layout_width="0dp"
+                 android:textSize="16sp"
+                 android:layout_weight="1"
+                 android:text="思考引导模式"
+                 android:textStyle="bold" />
+
+            <Spinner
+                 android:layout_height="wrap_content"
+                 android:layout_width="140dp"
+                 android:contentDescription="思考引导模式"
+                 android:id="@+id/spinnerThinkingMode">
+
+            </Spinner>
+
+        </LinearLayout>
+
+        <TextView
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:textSize="12sp"
+             android:layout_marginTop="4dp"
+             android:text="关闭：不注入；轻度：先思考再回答；深度：按结构化要点分析后回答。" />
+
+        <TextView
+             android:layout_height="wrap_content"
+             android:layout_width="wrap_content"
+             android:textSize="16sp"
+             android:layout_marginTop="14dp"
+             android:text="转发至下游协议"
+             android:textStyle="bold" />
+
+        <Spinner
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:contentDescription="转发至下游协议"
+             android:layout_marginTop="4dp"
+             android:id="@+id/spinnerOutputProtocol">
+
+        </Spinner>
+
+        <TextView
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:textSize="12sp"
+             android:layout_marginTop="4dp"
+             android:text="选择下游客户端调用本代理时使用的输入/输出协议；默认 OpenAI-compatible。" />
+
+        <com.google.android.material.card.MaterialCardView
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             app:cardElevation="0dp"
+             app:strokeWidth="1dp"
+             android:layout_marginTop="12dp"
+             app:cardCornerRadius="12dp">
+
+            <LinearLayout
+                 android:layout_height="wrap_content"
+                 android:layout_width="match_parent"
+                 android:padding="12dp"
+                 android:orientation="vertical">
+
+                <TextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="wrap_content"
+                     android:textSize="17sp"
+                     android:text="监听模式"
+                     android:textStyle="bold" />
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:orientation="horizontal"
+                     android:layout_marginTop="8dp">
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="72dp"
+                         android:text="本地监听"
+                         android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                         android:layout_height="wrap_content"
+                         android:layout_width="0dp"
+                         android:hint="Local Provider 地址"
+                         android:layout_weight="1">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                             android:layout_height="wrap_content"
+                             android:layout_width="match_parent"
+                             android:singleLine="true"
+                             android:maxLines="1"
+                             android:id="@+id/etProxyAddress"
+                             android:text="http://127.0.0.1:11434" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <Button
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:layout_marginStart="6dp"
+                         android:minWidth="0dp"
+                         android:id="@+id/btnCopyProxyAddress"
+                         android:text="复制" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:gravity="center_vertical"
+                     android:orientation="horizontal"
+                     android:layout_marginTop="4dp">
+
+                    <TextView
+                         android:layout_height="wrap_content"
+                         android:layout_width="72dp"
+                         android:text="路由监听"
+                         android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                         android:layout_height="wrap_content"
+                         android:layout_width="0dp"
+                         android:hint="局域网地址 + 端口"
+                         android:layout_weight="1">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                             android:layout_height="wrap_content"
+                             android:layout_width="match_parent"
+                             android:singleLine="true"
+                             android:enabled="true"
+                             android:maxLines="1"
+                             android:inputType="text"
+                             android:id="@+id/etRouteListenPort"
+                             android:text="11435" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <Button
+                         android:layout_height="wrap_content"
+                         android:layout_width="wrap_content"
+                         android:layout_marginStart="6dp"
+                         android:minWidth="0dp"
+                         android:id="@+id/btnCopyRouteListenAddress"
+                         android:text="复制" />
+
+                </LinearLayout>
+
+                <Switch
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:layout_marginTop="4dp"
+                     android:checked="false"
+                     android:id="@+id/switchRouteListen"
+                     android:text="路由监听模式" />
+
+                <TextView
+                     android:layout_height="wrap_content"
+                     android:layout_width="match_parent"
+                     android:textSize="12sp"
+                     android:layout_marginTop="2dp"
+                     android:text="本地监听：默认 127.0.0.1:11434。 路由监听：开启后监听本机局域网地址" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <Button
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:layout_marginTop="16dp"
+             android:id="@+id/btnExecute"
+             android:text="启动本地代理转发" />
+
+        <Button
+             android:layout_height="wrap_content"
+             android:layout_width="match_parent"
+             android:enabled="false"
+             android:layout_marginTop="8dp"
+             android:id="@+id/btnStop"
+             android:text="停止代理" />
+
+    </LinearLayout>
+
+</ScrollView>
